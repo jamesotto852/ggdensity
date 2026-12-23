@@ -193,13 +193,15 @@ res_to_df_1d <- function(res, probs, group, output) {
 
   if (output == "rug") {
 
-    probs_formatted <- scales::percent_format(accuracy = 1)(probs)
+    probs_formatted <- scales::percent_format()(probs)
 
     df <- res$df_est
 
     # alpha will be mapped to df$probs
-    df$probs <- scales::percent_format(accuracy = 1)(df$hdr)
-    df$probs <- ordered(df$probs, levels = probs_formatted)
+    df$probs <- ordered(
+      probs_formatted[match(df$hdr, probs)],
+      levels = probs_formatted
+    )
     df$hdr <- NULL
 
     # Discard 100% HDR if it's not in probs:

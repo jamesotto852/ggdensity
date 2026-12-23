@@ -181,7 +181,7 @@ res_to_df <- function(res, probs, group, output) {
   if (output == "bands") {
 
     isobands <- xyz_to_isobands(res$df_est, res$breaks)
-    names(isobands) <- scales::percent_format(accuracy = 1)(probs)
+    names(isobands) <- scales::percent_format()(probs)
     df <- iso_to_polygon(isobands, group)
     df$probs <- ordered(df$level, levels = names(isobands))
     df$level <- NULL
@@ -189,7 +189,7 @@ res_to_df <- function(res, probs, group, output) {
   } else if (output == "lines") {
 
     isolines <- xyz_to_isolines(res$df_est, res$breaks)
-    names(isolines) <- scales::percent_format(accuracy = 1)(probs)
+    names(isolines) <- scales::percent_format()(probs)
     df <- iso_to_path(isolines, group)
     df$probs <- ordered(df$level, levels = names(isolines))
     df$level <- NULL
@@ -197,8 +197,12 @@ res_to_df <- function(res, probs, group, output) {
   } else if (output == "points") {
 
     df <- res$data
-    df$hdr_membership <- scales::percent_format(accuracy = 1)(df$hdr_membership)
-    df$probs <- ordered(df$hdr_membership, levels = scales::percent_format(accuracy = 1)(c(1, probs)))
+    probs_vals <- c(1, probs)
+    probs_formatted <- scales::percent_format()(probs_vals)
+    df$probs <- ordered(
+      probs_formatted[match(df$hdr_membership, probs_vals)],
+      levels = probs_formatted
+    )
     df$hdr_membership <- NULL
 
   }
