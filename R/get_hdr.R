@@ -199,7 +199,7 @@ get_hdr <- function(data = NULL, method = "kde", probs = c(.99, .95, .8, .5), n 
   breaks <- breaks * fhat_max
 
   # Give breaks nicely formatted names, corresponding to HDRs:
-  names(breaks) <- scales::percent_format(accuracy = 1)(probs)
+  names(breaks) <- scales::percent_format()(probs)
 
   # bundle everything together
   list(
@@ -213,7 +213,7 @@ get_hdr <- function(data = NULL, method = "kde", probs = c(.99, .95, .8, .5), n 
 fix_probs <- function(probs) {
   stopifnot("Probabilities must be between 0 and 1, exclusive" = all(probs > 0) & all(probs < 1))
 
-  sort(probs, decreasing = TRUE)
+  sort(unique(probs), decreasing = TRUE)
 }
 
 get_hdr_val <- function(fhat, breaks, probs) {

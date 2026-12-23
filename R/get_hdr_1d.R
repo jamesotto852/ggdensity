@@ -193,7 +193,7 @@ get_hdr_1d <- function(x = NULL, method = "kde", probs = c(.99, .95, .8, .5), n 
   breaks <- breaks * fhat_max
 
   # Give breaks nicely formatted names, corresponding to HDRs:
-  names(breaks) <- scales::percent_format(accuracy = 1)(probs)
+  names(breaks) <- scales::percent_format()(probs)
 
   # bundle everything together
   list(

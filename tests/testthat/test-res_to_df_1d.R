@@ -13,3 +13,22 @@ test_that("res_to_df_1d returns correct structure for each value of output", {
   expect_equal(levels(df_rug$probs), scales::percent_format(accuracy = 1)(probs))
 
 })
+
+test_that("res_to_df_1d and geom_hdr_rug handle close probs and equal HDRs", {
+
+  data <- readRDS(test_path("fixtures", "df_norm.rds"))
+  probs <- c(.99, .991)
+
+  res <- get_hdr_1d(data$x, method_histogram_1d(), probs)
+  df_rug <- res_to_df_1d(res, probs, group = 1, output = "rug")
+
+  expect_true(is.ordered(df_rug$probs))
+  expect_equal(anyDuplicated(levels(df_rug$probs)), 0)
+  expect_false(anyNA(df_rug$probs))
+
+  p <- ggplot(data, aes(x, y)) +
+    geom_hdr_rug(method = "histogram", probs = probs)
+  expect_no_warning(built <- ggplot_build(p))
+  expect_gt(nrow(built$data[[1]]), 0)
+
+})

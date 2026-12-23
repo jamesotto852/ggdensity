@@ -27,6 +27,20 @@ test_that("structure of get_hdr_1d() return value is as expected", {
 
 })
 
+test_that("get_hdr_1d() handles close and duplicate probabilities", {
+
+  x <- 1:50
+
+  res_close <- get_hdr_1d(x, method_histogram_1d(), probs = c(.99, .991), hdr_membership = FALSE)
+  expect_equal(length(res_close$breaks), 3)
+  expect_equal(anyDuplicated(names(res_close$breaks)[1:2]), 0)
+
+  res_dup <- get_hdr_1d(x, method_histogram_1d(), probs = c(.99, .99), hdr_membership = FALSE)
+  expect_equal(length(res_dup$breaks), 2)
+  expect_equal(names(res_dup$breaks), c("99%", NA))
+
+})
+
 test_that("`method` can be provided as a character vector or function", {
 
   x <- 1:10
